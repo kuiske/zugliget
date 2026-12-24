@@ -1,0 +1,50 @@
+/* Lettering and plates follow the enamel destination boards carried by the trams. */
+:root{--enamel:#eeeade;--black:#1b1c1e;--signal:#e0a010;--cond:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--text:"Old Standard TT",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#17181a;color:var(--enamel);font:17px/1.5 var(--text)}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+#view:focus-visible{outline:none}
+#intro{position:fixed;left:clamp(16px,5vw,72px);top:clamp(16px,7vh,72px);width:min(420px,calc(100vw - 32px));transition:opacity .7s,visibility .7s;z-index:3}
+body:not(.intro) #intro{opacity:0;visibility:hidden;pointer-events:none}
+h1{margin:0 0 18px;font:800 clamp(56px,9vw,96px)/.9 var(--cond);letter-spacing:.01em;text-transform:uppercase;color:var(--black);width:max-content;max-width:100%;position:relative;padding:.30em .28em .12em;background:var(--black);clip-path:polygon(0 17%,32% 17%,40% 13%,46% 5%,50% 0,54% 5%,60% 13%,68% 17%,100% 17%,100% 100%,0 100%)}
+h1::before{content:"";position:absolute;inset:6px;background:var(--enamel);clip-path:inherit}
+h1 span{position:relative}
+.lede{margin:0 0 20px;font-size:19px;line-height:1.42;text-shadow:0 1px 14px #000c,0 0 3px #0009}
+.keys,.touch{font-size:15px;text-shadow:0 1px 8px #000d,0 0 3px #000a}.touch{display:none}
+kbd{font:700 16px/1 var(--cond);display:inline-block;padding:4px 7px 3px;margin-right:3px;background:var(--enamel);color:var(--black);text-shadow:none}
+#go{position:relative;overflow:hidden;min-width:220px;height:56px;padding:0 26px;border:0;background:#1b1c1ecc;color:var(--enamel);cursor:pointer;font:800 28px/1 var(--cond);text-align:center}
+#go i{position:absolute;inset:0;width:0;background:var(--signal);transition:width .3s}#go b{position:relative;font-weight:800}
+#go:not(:disabled){color:var(--black)}#go:not(:disabled):hover i{background:#f1b524}#go:disabled{cursor:progress}
+#board{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(880px,calc(100vw - 24px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:12px 18px 10px;background:var(--enamel);color:var(--black);box-shadow:inset 0 0 0 3px var(--enamel),inset 0 0 0 5px var(--black),0 8px 30px #0007;transition:opacity .5s,transform .5s;z-index:2}
+fieldset{border:0;margin:0;padding:0}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+#year{font:800 50px/.86 var(--cond);font-variant-numeric:tabular-nums;width:2ch;min-width:86px;padding-top:4px}
+#decay{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:none;cursor:ew-resize;display:block}
+#decay::-webkit-slider-runnable-track{height:9px;background:linear-gradient(var(--black) 2px,transparent 2px 7px,var(--black) 7px),repeating-linear-gradient(90deg,#1b1c1e99 0 3px,transparent 3px 12px)}
+#decay::-moz-range-track{height:9px;background:linear-gradient(var(--black) 2px,transparent 2px 7px,var(--black) 7px),repeating-linear-gradient(90deg,#1b1c1e99 0 3px,transparent 3px 12px)}
+/* the thumb is the quartered route disc of the Lánczhíd line */
+#decay::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;border:2.5px solid var(--black);background:conic-gradient(var(--signal) 0 25%,#fff 0 50%,var(--signal) 0 75%,#fff 0)}
+#decay::-moz-range-thumb{width:23px;height:23px;border-radius:50%;border:2.5px solid var(--black);background:conic-gradient(var(--signal) 0 25%,#fff 0 50%,var(--signal) 0 75%,#fff 0)}
+.ends{display:flex;justify-content:space-between;gap:10px;font:700 17px/1.1 var(--cond)}#note{font:italic 400 15px/1.2 var(--text);text-align:center}
+.seg{display:flex;box-shadow:0 0 0 2px var(--black)}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:11px 13px 9px;font:700 19px/1 var(--cond)}.seg input:checked+span{background:var(--black);color:var(--enamel)}.seg input:focus-visible+span{outline:3px solid var(--signal);outline-offset:2px}
+.views{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 4px;border-top:2px solid var(--black);padding-top:5px}
+.views button{border:0;background:none;padding:8px 10px 6px;font:700 17px/1 var(--cond);cursor:pointer}.views button:hover{background:var(--signal)}#snd{margin-left:auto}
+#hint{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);margin:0;padding:0 16px;text-align:center;max-width:min(560px,94vw);text-shadow:0 1px 10px #000e,0 0 3px #000b;opacity:0;transition:opacity .5s;pointer-events:none}#hint.on{opacity:1}
+#act{position:fixed;left:50%;bottom:226px;transform:translateX(-50%);border:0;background:var(--signal);color:var(--black);font:800 22px/1 var(--cond);padding:13px 20px 10px;cursor:pointer;z-index:2}#act[hidden]{display:none}
+body.clean #board,body.intro #board{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
+body.locked #board{opacity:.0;transform:translate(-50%,12px)}body.locked.peek #board{opacity:1;transform:translate(-50%,0)}body.locked #hint{bottom:44px}body.locked #act{bottom:84px}body.locked.peek #hint{bottom:190px}
+@media(pointer:coarse){.keys{display:none}.touch{display:block}}
+@media(max-width:720px){#board{grid-template-columns:minmax(0,1fr);padding:10px 14px 8px;gap:8px}#year{font-size:40px;min-width:68px}#note{display:none}.seg label{flex:1;text-align:center}.views{overflow-x:auto;flex-wrap:nowrap}.views button{flex:none;min-height:40px}#hint{bottom:216px}#act{bottom:250px}}
+@media(max-height:560px){#intro{top:10px}.lede{font-size:16px;margin-bottom:10px}h1{font-size:48px;margin-bottom:8px}.views{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#intro::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,rgba(12,14,15,.80) 0,rgba(12,14,15,.66) 26%,rgba(12,14,15,.22) 46%,transparent 62%)}
+.keys{line-height:2}
+@media(max-aspect-ratio:1/1){#intro::before{background:linear-gradient(180deg,rgba(12,14,15,.80) 0,rgba(12,14,15,.60) 45%,transparent 75%)}}
+.keys span{white-space:nowrap;margin-right:.9em}
+#hint{background:rgba(12,14,15,.72);padding:8px 16px;text-shadow:none;width:max-content;max-width:min(92vw,680px);box-sizing:border-box}
+#hint:empty{display:none}
